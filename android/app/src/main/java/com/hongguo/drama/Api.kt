@@ -4,7 +4,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.MediaType
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody
 import org.json.JSONArray
 import org.json.JSONObject
@@ -56,7 +56,7 @@ object Api {
 
     private fun post(path: String, body: JSONObject, authed: Boolean = false): String {
         val jsonBody = RequestBody.create(
-            MediaType.parse("application/json; charset=utf-8"), body.toString())
+            "application/json; charset=utf-8".toMediaTypeOrNull(), body.toString())
         val reqBuilder = Request.Builder().url(BASE + path).post(jsonBody)
         if (authed && token.isNotEmpty()) reqBuilder.header("x-token", token)
         val resp = client.newCall(reqBuilder.build()).execute()
