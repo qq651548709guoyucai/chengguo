@@ -63,7 +63,7 @@ fun MineScreen(
 
         // Tab
         TabRow(selectedTabIndex = tab, containerColor = Color(0xFF141414),
-            contentColor = Color.White, indicatorColor = Color(0xFFFF4757)) {
+            contentColor = Color.White) {
             listOf("收藏", "点赞", "历史").forEachIndexed { index, label ->
                 Tab(selected = tab == index, onClick = { tab = index },
                     text = { Text(label) }, selectedContentColor = Color(0xFFFF4757),

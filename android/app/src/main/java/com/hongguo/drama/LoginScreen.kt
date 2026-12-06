@@ -2,6 +2,8 @@ package com.hongguo.drama
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -17,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 
-private val AVATARS = listOf("🙂", "😎", "😜", "🤠", "🦊", "🐱", "🐶", "🐼", "🦁", "🐯", "👑", "⭐", "🔥", "💎", "🌈", "🍀")
+val AVATARS = listOf("🙂", "😎", "😜", "🤠", "🦊", "🐱", "🐶", "🐼", "🦁", "🐯", "👑", "⭐", "🔥", "💎", "🌈", "🍀")
 
 @Composable
 fun LoginScreen(onSuccess: () -> Unit, onBack: () -> Unit) {
@@ -97,7 +99,7 @@ fun LoginScreen(onSuccess: () -> Unit, onBack: () -> Unit) {
                 Text("选择头像", color = Color.Gray, fontSize = 13.sp,
                     modifier = Modifier.align(Alignment.Start))
                 Spacer(Modifier.height(6.dp))
-                androidx.compose.foundation.lazy.LazyRow {
+                LazyRow {
                     items(AVATARS) { a ->
                         Box(
                             Modifier.size(44.dp).padding(3.dp)
@@ -122,7 +124,7 @@ fun LoginScreen(onSuccess: () -> Unit, onBack: () -> Unit) {
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF4757)),
                 shape = RoundedCornerShape(24.dp),
             ) {
-                if (loading) CircularProgressIndicator(Color.White, Modifier.size(20.dp))
+                if (loading) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color.White)
                 else Text(if (isRegister) "注册" else "登录", fontSize = 16.sp)
             }
             Spacer(Modifier.height(16.dp))

@@ -2,6 +2,8 @@ package com.hongguo.drama
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -51,7 +53,7 @@ fun EditProfileScreen(onBack: () -> Unit) {
 
             Text("头像", color = Color.Gray, fontSize = 13.sp)
             Spacer(Modifier.height(8.dp))
-            androidx.compose.foundation.lazy.LazyRow {
+            LazyRow {
                 items(AVATARS) { a ->
                     Box(
                         Modifier.size(48.dp).padding(3.dp)

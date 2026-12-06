@@ -1,8 +1,11 @@
 package com.hongguo.drama
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
@@ -10,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -104,8 +108,8 @@ fun VodScreen(onOpenVod: (String, String) -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     Text("共 ${epList.size} 集", color = Color.Gray, fontSize = 13.sp)
                     Spacer(Modifier.height(12.dp))
-                    androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 300.dp)) {
-                        androidx.compose.foundation.lazy.itemsIndexed(epList) { idx, ep ->
+                    LazyColumn(Modifier.heightIn(max = 300.dp)) {
+                        itemsIndexed(epList) { idx, ep ->
                             Row(Modifier.fillMaxWidth().clickableNoRipple {
                                 val id = d.optString("id")
                                 val src = d.optString("source")
@@ -127,4 +131,4 @@ fun VodScreen(onOpenVod: (String, String) -> Unit) {
 }
 
 private fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier =
-    this.then(androidx.compose.foundation.clickable(onClick = onClick))
+    this.clickable(onClick = onClick)

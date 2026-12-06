@@ -4,6 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -96,10 +101,10 @@ fun MainScreen(
             NavigationBar(containerColor = Color(0xFF0A0A0A), tonalElevation = 0.dp) {
                 val tabs = listOf("首页", "搜索", "影视", "我的")
                 val icons = listOf(
-                    androidx.compose.material.icons.Icons.Default.Home,
-                    androidx.compose.material.icons.Icons.Default.Search,
-                    androidx.compose.material.icons.Icons.Default.Movie,
-                    androidx.compose.material.icons.Icons.Default.Person,
+                    Icons.Default.Home,
+                    Icons.Default.Search,
+                    Icons.Default.PlayArrow,
+                    Icons.Default.Person,
                 )
                 tabs.forEachIndexed { index, label ->
                     NavigationBarItem(

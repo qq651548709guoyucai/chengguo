@@ -204,7 +204,7 @@ fun PlayerScreen(
                     Modifier.fillMaxWidth().align(Alignment.BottomCenter)
                         .background(Color(0x99000000)).padding(12.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertical,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.clickable {

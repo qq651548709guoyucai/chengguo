@@ -78,7 +78,7 @@ fun MarqueeBar(config: MarqueeConfig, modifier: Modifier = Modifier) {
             text = config.text,
             color = runCatching { Color(android.graphics.Color.parseColor(config.fontColor)) }
                 .getOrDefault(Color.White),
-            fontSize = config.fontSize.sp.coerceAtLeast(11.sp),
+            fontSize = config.fontSize.coerceAtLeast(11.0).sp,
             maxLines = 1,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         )

@@ -3,6 +3,8 @@ package com.hongguo.drama
 import android.widget.FrameLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -101,8 +103,8 @@ fun VodPlayerScreen(id: String, source: String, onBack: () -> Unit) {
     if (showEps) {
         ModalBottomSheet(onDismissRequest = { showEps = false }, containerColor = Color(0xFF1A1A1A)) {
             Text("选集", color = Color.White, fontSize = 16.sp, modifier = Modifier.padding(16.dp))
-            androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-                androidx.compose.foundation.lazy.itemsIndexed(episodeUrls) { idx, _ ->
+            LazyColumn(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                itemsIndexed(episodeUrls) { idx, _ ->
                     Row(Modifier.fillMaxWidth().padding(12.dp)
                         .background(if (idx == current) Color(0xFFFF4757) else Color(0xFF2A2A2A),
                             androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
